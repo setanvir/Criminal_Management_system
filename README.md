@@ -50,7 +50,7 @@ If the application was already open during a rebuild, close it and run
 - [Project description](All%20Documents/project-description.md)
 - [ERD](All%20Documents/erd.mmd)
 - [Class diagram](All%20Documents/class-diagram.mmd)
-- [Video demo script](All%20Documents/VIDEO_DEMO_SCRIPT.md)
+
 
 The generated assignment PDF is kept in `All Documents` locally and excluded from Git.
 
