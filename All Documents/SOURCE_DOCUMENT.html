@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Criminal Management System - Project Document</title>
+<style>
+body { font-family: "Segoe UI", Arial, sans-serif; max-width: 900px; margin: 32px auto; line-height: 1.55; color: #273447; }
+h1, h2 { color: #142a4a; } table { border-collapse: collapse; width: 100%; }
+td, th { border: 1px solid #dfe6ee; padding: 8px; text-align: left; }
+pre { background: #f4f7fb; padding: 14px; overflow: auto; }
+</style>
+</head>
+<body>
+<h1>Criminal Management System</h1>
+<p>Modern Java Swing desktop application for criminal, case, and investigation assignment records.</p>
+
+<h2>Problem statement and objectives</h2>
+<p>The original prototype had a dated interface and limited filtering. This redevelopment
+organizes the work into related Swing forms, demonstrates object-oriented Java, and stores
+records locally using object serialization instead of a database.</p>
+<ul>
+<li>Demonstrate Swing forms, menus, JTable, enums, and calendar date selection.</li>
+<li>Connect Criminal and CaseRecord through the CaseAssignment link entity.</li>
+<li>Persist the three record types in independent files.</li>
+</ul>
+
+<h2>Entities</h2>
+<table>
+<tr><th>Entity</th><th>Primary key</th><th>Key attributes</th></tr>
+<tr><td>Criminal</td><td>criminalId</td><td>name, age, birthDate, gender, address, mostWanted, arrestDate</td></tr>
+<tr><td>CaseRecord</td><td>caseId</td><td>title, crimeType, status, openingDate, closingDate, assignedOfficer</td></tr>
+<tr><td>CaseAssignment</td><td>assignmentId</td><td>criminalId (FK), caseId (FK), officerName, role, assignedDate, status</td></tr>
+</table>
+
+<h2>ERD</h2>
+<pre>
+CRIMINAL ||--o{ CASE_ASSIGNMENT }o--|| CASE_RECORD
+
+CRIMINAL       (PK criminalId, name, age, gender, arrestDate, ...)
+CASE_ASSIGNMENT(PK assignmentId, FK criminalId, FK caseId, officerName, role, assignedDate, status)
+CASE_RECORD    (PK caseId, title, crimeType, description, location, status, openingDate, closingDate, ...)
+</pre>
+<p>One Criminal and one CaseRecord may each be referenced by multiple CaseAssignment
+records. Each assignment links exactly one criminal to one case.</p>
+
+<h2>Class relationships</h2>
+<ul>
+<li>Criminal uses Gender and Date.</li>
+<li>CaseRecord uses CrimeType, CaseStatus, and Date.</li>
+<li>CaseAssignment references Criminal and CaseRecord IDs and uses AssignmentStatus and Date.</li>
+<li>Controllers perform validated record operations through their corresponding file managers.</li>
+</ul>
+
+<h2>Forms and features</h2>
+<ol>
+<li>Criminal Management: personal details, birth-date and arrest-date calendar pickers, and radio-button gender/wanted choices.</li>
+<li>Case Management: title, crime type, description, location, status, opening/closing dates, and officer.</li>
+<li>Case Assignment: criminal/case selectors, officer, role, date, and assignment status.</li>
+</ol>
+<p>All forms provide add, update, delete, clear, searchable JTable views, validation,
+empty states, and refresh after changes. The dashboard contains summary cards; Reports
+provides status and crime-type counts.</p>
+
+<h2>Serialization and technologies</h2>
+<p>Java Swing and AWT are used for the desktop GUI. ObjectInputStream and
+ObjectOutputStream store lists in data/criminals.dat, data/cases.dat, and
+data/assignments.dat. Files are created automatically. Existing .ser data is migrated
+when the new .dat file is absent.</p>
+
+<h2>Run</h2>
+<pre>PowerShell in the project directory:
+.\compile.bat
+.\run.bat
+Login: admin / password</pre>
+<p>Requires JDK 8 or newer. Use fictional records in a classroom demo; the included
+login is not secure enough for confidential real-world data.</p>
+</body>
+</html>

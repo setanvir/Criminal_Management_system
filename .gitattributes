@@ -1,0 +1,16 @@
+# Count Java source files as Java
+*.java linguist-language=Java
+
+# Treat Markdown files as documentation
+*.md linguist-documentation
+
+# Do not count images as source code
+*.png linguist-generated
+*.jpg linguist-generated
+*.jpeg linguist-generated
+
+# Treat Mermaid files as documentation
+*.mmd linguist-documentation
+
+# Detect Windows batch files correctly
+*.bat linguist-language=Batchfile

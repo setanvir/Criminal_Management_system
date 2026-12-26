@@ -1,0 +1,8 @@
+/bin/
+/data/
+/sources.txt
+*.class
+/CrimeManagementJava.jar
+*.jar
+*.pdf
+/CrimeManagementJava-Modern.jar

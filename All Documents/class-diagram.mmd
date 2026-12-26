@@ -1,0 +1,117 @@
+classDiagram
+    Criminal "1" -- "*" CaseAssignment : "linked to"
+    CaseRecord "1" -- "*" CaseAssignment : "has"
+    Criminal --> Gender : uses
+    CaseRecord --> CrimeType : uses
+    CaseRecord --> CaseStatus : uses
+    Criminal --> Date : birthDate
+    Criminal --> Date : arrestDate
+    CaseRecord --> Date : openingDate
+    CaseAssignment --> Date : assignedDate
+    ObjectFileManager <|-- CriminalFileManager
+    ObjectFileManager <|-- CaseFileManager
+    ObjectFileManager <|-- AssignmentFileManager
+    CriminalController --> CriminalFileManager
+    CaseController --> CaseFileManager
+    AssignmentController --> AssignmentFileManager
+
+    class Criminal {
+        -String criminalId
+        -String name
+        -String nickname
+        -String fatherName
+        -int age
+        -Date birthDate
+        -Gender gender
+        -String address
+        -String occupation
+        -String birthMark
+        -boolean mostWanted
+        -Date arrestDate
+        +getCriminalId()
+        +setCriminalId(id)
+        +getAge()
+        +getBirthDate()
+        +setBirthDate(date)
+    }
+    class CaseRecord {
+        -String caseId
+        -String title
+        -CrimeType crimeType
+        -String description
+        -String location
+        -CaseStatus status
+        -Date openingDate
+        -Date closingDate
+        -String assignedOfficer
+        +getCaseId()
+        +setCaseId(id)
+    }
+    class CaseAssignment {
+        -String assignmentId
+        -String criminalId
+        -String caseId
+        -Date assignedDate
+        -String officerName
+        -String role
+        -AssignmentStatus status
+        +getAssignmentId()
+        +setAssignmentId(id)
+    }
+    class Date {
+        -int day
+        -int month
+        -int year
+    }
+    class Gender {
+        <<enumeration>>
+        MALE
+        FEMALE
+        OTHER
+    }
+    class CrimeType {
+        <<enumeration>>
+        THEFT
+        ASSAULT
+        FRAUD
+        MURDER
+        CYBERCRIME
+        OTHER
+    }
+    class CaseStatus {
+        <<enumeration>>
+        OPEN
+        UNDER_INVESTIGATION
+        CLOSED
+    }
+    class AssignmentStatus {
+        <<enumeration>>
+        ASSIGNED
+        IN_PROGRESS
+        COMPLETED
+    }
+    class CriminalController {
+        +getAll()
+        +add(Criminal)
+        +update(id, Criminal)
+        +delete(id)
+    }
+    class CaseController {
+        +getAll()
+        +add(CaseRecord)
+        +update(id, CaseRecord)
+        +delete(id)
+    }
+    class AssignmentController {
+        +getAll()
+        +add(CaseAssignment)
+        +update(id, CaseAssignment)
+        +delete(id)
+    }
+    class CriminalFileManager
+    class CaseFileManager
+    class AssignmentFileManager
+    class ObjectFileManager {
+        +load()
+        +save(records)
+    }

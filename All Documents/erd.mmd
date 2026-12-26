@@ -1,0 +1,40 @@
+erDiagram
+    CRIMINAL ||--o{ CASE_ASSIGNMENT : "linked by"
+    CASE_RECORD ||--o{ CASE_ASSIGNMENT : "includes"
+
+    CRIMINAL {
+        string criminalId PK
+        string name
+        string nickname
+        string fatherName
+        int age
+        date birthDate
+        string gender
+        string address
+        string occupation
+        string birthMark
+        boolean mostWanted
+        date arrestDate
+    }
+
+    CASE_RECORD {
+        string caseId PK
+        string title
+        string crimeType
+        string description
+        string location
+        enum status
+        date openingDate
+        date closingDate
+        string assignedOfficer
+    }
+
+    CASE_ASSIGNMENT {
+        string assignmentId PK
+        string criminalId FK
+        string caseId FK
+        date assignedDate
+        string role
+        string officerName
+        enum status
+    }
